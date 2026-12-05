@@ -1,0 +1,29 @@
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Archives and large generated data
+*.tar.gz
+*.zip
+data/large_*.csv
+*.large.csv
