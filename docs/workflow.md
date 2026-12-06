@@ -1,12 +1,12 @@
 # Workflow
 
-In this file, I've explained how I worked on the assignment, which commands I used, and how I tested each part.
+In this file, I explain how I worked on the assignment, which tools and commands I used, and how I checked my work.
 
 ## 1. My Environment
 
 I did most of the work on my MacBook Air M2 using Terminal and VS Code.
 
-Here is what I used:
+These are the tools I used:
 
 | Part | Tool |
 |---|---|
@@ -19,7 +19,7 @@ Here is what I used:
 | Version Control | Git and GitHub |
 | Package Manager | Homebrew |
 
-I used Docker to run Ubuntu for the Linux exercises. I also mounted my project folder into the container so I could access the same files from both macOS and Ubuntu.
+I used Docker to run Ubuntu for the Linux exercises. I also connected my project folder to the container, so I could work with the same files on both macOS and Ubuntu.
 
 ## 2. Linux Commands and Exercises
 
@@ -29,7 +29,7 @@ I started an Ubuntu container with this command:
 docker run -it --rm --name ubuntu-lab -v "$(pwd)":/workspace -w /workspace ubuntu:24.04 bash
 ```
 
-This gave me a Linux environment where I could practice the commands without changing my macOS system.
+This gave me a Linux environment to practice commands without making changes to my Mac system.
 
 Here are some of the commands I used:
 
@@ -47,7 +47,7 @@ Here are some of the commands I used:
 
 ### File Permissions
 
-I practiced changing file and directory permissions.
+I practiced changing file and directory permissions with `chmod`.
 
 For example:
 
@@ -56,13 +56,13 @@ chmod 640 data/events.csv
 chmod 750 src
 ```
 
-I learned that permissions work a little differently for files and directories.
+I learned that permissions work differently for files and directories.
 
-For files, `x` means permission to execute the file. For directories, it means permission to enter the directory and access its contents.
+For files, `x` means that the file can be executed. For directories, it allows a user to enter the directory and access its contents.
 
-I also tested what happens when a user doesn't have enough permission to access a file or directory.
+I also tested what happens when a user does not have enough permission to access a file or directory.
 
-I saved the related outputs in:
+I saved some of the results in these files:
 
 - `docs/permissions-evidence.txt`
 - `docs/linux-session-output.txt`
@@ -75,7 +75,7 @@ I used `tar` to compress the input data folder:
 tar -czf input-data.tar.gz data/
 ```
 
-To check the archive contents:
+I used this command to check the files inside the archive:
 
 ```bash
 tar -tzf input-data.tar.gz
@@ -92,37 +92,37 @@ ping -c 4 <gateway>
 traceroute example.com
 ```
 
-I checked the network interfaces, default gateway and connectivity.
+I checked the network interfaces, default gateway and connection status.
 
-One thing I learned is that the network information inside a Docker container is not exactly the same as the network information on my Mac. The container has its own network namespace.
+I also noticed that the network information inside Docker is different from the network information on my Mac. This is because the container has its own network environment.
 
 ### A Note About Docker and Linux
 
-Since I was running Ubuntu inside Docker, some commands showed information about the Docker Desktop Linux VM rather than a separate Ubuntu machine.
+Since I was running Ubuntu inside Docker, some commands showed information about the Docker Desktop Linux VM, not a separate Ubuntu machine.
 
 For example, `uname -r`, `uptime` and `free -h` showed information related to the VM.
 
-Also, `hostnamectl` normally needs systemd, which is usually not running inside a regular Docker container.
+Also, `hostnamectl` usually needs systemd, which is not normally running inside a regular Docker container.
 
 ## 3. Git Practice
 
-I used Git throughout the project to manage changes and keep track of the work.
+I used Git throughout the project to manage my files and keep track of changes.
 
-Some of the main things I practiced were:
+During the assignment, I practiced:
 
-- Creating branches and switching between them.
+- Creating and switching branches.
 - Adding files to the staging area.
-- Making commits with clear messages.
-- Comparing changes before committing.
+- Making commits.
+- Checking changes before committing.
 - Merging branches.
-- Resolving merge conflicts.
+- Fixing merge conflicts.
 - Working with remote repositories.
 - Using Git Stash.
-- Practicing reset, revert and amend.
+- Practicing `reset`, `revert` and `amend`.
 
 ### Branches
 
-I created several branches for different parts of the assignment:
+I created different branches for different parts of the assignment:
 
 - `main`
 - `feature/log-processor`
@@ -132,16 +132,16 @@ I created several branches for different parts of the assignment:
 - `docs/final-documentation`
 - `experiment/reset-demo`
 
-I tried to keep different parts of the work separate instead of making all changes directly on main.
+I used separate branches to keep different parts of the work organized instead of doing everything directly on `main`.
 
 ### Commits
 
-I used different commit types depending on what I changed:
+I used different commit types depending on the changes:
 
 - `feat` for new features.
 - `fix` for fixing problems.
 - `docs` for documentation.
-- `chore` for other project changes.
+- `chore` for other changes.
 
 For example:
 
@@ -152,7 +152,7 @@ git commit -m "feat: add log processor"
 
 ### Git Diff and Git Show
 
-I used these commands to understand what was happening before committing:
+I used these commands to check my changes and previous commits:
 
 ```bash
 git diff
@@ -161,15 +161,15 @@ git show <commit>
 git log --oneline --graph --all
 ```
 
-One important thing I learned was the difference between `git diff` and `git diff --staged`.
+One thing I learned was the difference between `git diff` and `git diff --staged`.
 
-The first one shows changes that haven't been staged yet, while the second one shows changes that are already staged for the next commit.
+`git diff` shows changes that have not been added to the staging area yet. `git diff --staged` shows changes that are ready for the next commit.
 
 ### Merge and Merge Conflict
 
-I practiced both normal merges and merge conflicts.
+I practiced normal merges and merge conflicts.
 
-For the fast-forward merge, I used:
+For a fast-forward merge, I used:
 
 ```bash
 git merge --ff-only
@@ -177,11 +177,11 @@ git merge --ff-only
 
 I also created a merge conflict by changing the same line in `README.md` on two different branches.
 
-Git couldn't merge the changes automatically, so I opened the file, checked the conflicting parts and decided which content to keep.
+Git could not merge the changes automatically. I opened the file, checked the conflicting parts and decided which changes to keep.
 
-After fixing the file, I staged and committed the result.
+After fixing the conflict, I added the file and committed the result.
 
-This was one of the more challenging parts of the Git exercises because I had to understand what happened on both branches before resolving the conflict.
+This was one of the more challenging parts of the Git exercises because I had to understand the changes on both branches before fixing the conflict.
 
 ### Git Stash
 
@@ -194,63 +194,64 @@ git stash show -p
 git stash pop
 ```
 
-I checked that the working tree was clean after saving the changes, switched branches and restored them later.
+I checked that my working tree was clean after using Stash. Then I switched branches and restored the changes later.
 
 ### Reset, Revert and Amend
 
-I practiced these commands on a separate branch called `experiment/reset-demo` so I wouldn't accidentally damage the main project.
+I practiced these commands on a separate branch called `experiment/reset-demo`, so I would not accidentally change the main project.
 
 | Command | What I learned |
 |---|---|
-| `git reset --soft` | Moves HEAD but keeps staged changes |
+| `git reset --soft` | Moves HEAD but keeps changes staged |
 | `git reset --mixed` | Moves HEAD and unstages changes |
 | `git reset --hard` | Removes local changes |
 | `git revert` | Creates a new commit to undo an older commit |
 | `git commit --amend` | Changes the last commit |
 
-I also noticed that after using `git commit --amend`, the commit hash changes because Git creates a new commit object.
+I also noticed that when I use `git commit --amend`, the commit hash changes because Git creates a new commit.
 
 ### Remote Repositories and Forks
 
 I worked with GitHub using SSH.
 
-I practiced:
+I practiced these commands:
 
-- `git fetch` to download remote changes.
-- `git pull` to download and integrate changes.
-- `git push` to upload local commits.
-- Tracking local branches with remote branches.
+- `git fetch` to get changes from a remote repository.
+- `git pull` to get and merge remote changes.
+- `git push` to send my local commits to GitHub.
 
-I also completed a fork and upstream exercise using `octocat/Spoon-Knife`.
+I also practiced working with local and remote branches.
 
-In that exercise, I learned the difference between `origin` and `upstream`:
+For the fork and upstream exercise, I used `octocat/Spoon-Knife`.
+
+I learned the difference between `origin` and `upstream`:
 
 - `origin` points to my own repository.
 - `upstream` points to the original repository.
 
-I saved the related outputs in `docs/fork-upstream-evidence.txt`.
+I saved the related command outputs in `docs/fork-upstream-evidence.txt`.
 
 ### GitHub Authentication
 
-I configured SSH authentication using an Ed25519 key.
+I set up SSH authentication using an Ed25519 key.
 
-I generated a key pair, added the public key to my GitHub account and tested the connection.
+I created a key pair, added the public key to my GitHub account and tested the connection.
 
-I also learned that the private key should stay on my own machine and should never be uploaded to GitHub.
+I also learned that the private key must stay on my own computer and should never be uploaded to GitHub.
 
 I added sensitive files such as `.env`, private keys and the Python virtual environment to `.gitignore`.
 
 ### GitHub Pull Requests
 
-I used Pull Requests to merge my work into `main`.
+I used Pull Requests to merge my changes into `main`.
 
 I created PRs for different parts of the project, including Docker, schema fixes and documentation.
 
-Since this was an individual assignment, I didn't add any other collaborators.
+Since this was an individual assignment, I did not add other collaborators.
 
 ## 4. Python Log Processing
 
-For this part, I worked on a small Python script to process log data from a CSV file.
+For this part, I wrote a Python script to process log data from a CSV file.
 
 The main file is:
 
@@ -258,32 +259,32 @@ The main file is:
 src/process_logs.py
 ```
 
-I tried to keep the code organized by separating different tasks into functions:
+I separated the code into different functions to make it easier to read:
 
-- `validate_row` checks whether a row is valid.
+- `validate_row` checks if a row is valid.
 - `iter_events` reads the input data.
 - `summarize` calculates the results.
-- `write_summary` writes the final CSV file.
+- `write_summary` saves the results in a CSV file.
 
-The script reads the input file, checks each row and skips invalid records.
+The script reads the input file, checks each row and skips invalid rows.
 
-For valid records, it calculates information such as:
+For valid rows, it calculates:
 
 - Total events for each service.
 - Number of error events.
 - Average processing duration.
 
-I also tested what happens when the input file is missing, empty or contains invalid data.
+I also tested the script with missing, empty and invalid input files to see how it handles errors.
 
-The related outputs are saved in `docs/error-handling-output.txt`.
+I saved the related outputs in `docs/error-handling-output.txt`.
 
 ## 5. Docker
 
-After testing the Python script, I created a Docker image so I could run the project inside a container.
+After testing the Python script, I created a Docker image to run it inside a container.
 
 I used `python:3.12-slim` as the base image.
 
-The Dockerfile copies the required source code and input data, creates the output directory and runs the Python script.
+The Dockerfile copies the source code and input data, creates the output folder and runs the Python script.
 
 ### Building the Image
 
@@ -299,7 +300,7 @@ docker run --name pipeline-run -v "$(pwd)/output:/app/output" log-processor:1.0
 
 I used a bind mount to connect the output folder inside the container to the output folder on my Mac.
 
-This way, the generated CSV file stays available on my Mac even after the container stops.
+This means the generated CSV file stays on my Mac even after the container stops.
 
 ### Docker Commands I Practiced
 
@@ -308,23 +309,21 @@ This way, the generated CSV file stays available on my Mac even after the contai
 | `docker images` | Shows available images |
 | `docker ps -a` | Shows running and stopped containers |
 | `docker logs <container>` | Shows container logs |
-| `docker inspect <container>` | Shows detailed container information |
+| `docker inspect <container>` | Shows detailed information about a container |
 
-I also checked the generated output to make sure the script was running correctly inside Docker.
+After running the container, I checked the logs and the generated CSV file to make sure everything worked correctly.
 
 ## 6. Testing the Project
 
-I didn't just build the Docker image and assume everything was working.
+I checked the results instead of just assuming that everything was working.
 
-I checked the output and compared it with the expected results.
-
-I also tested invalid input files to see how the script behaved.
+I compared the generated output with the expected results and also tested different input files.
 
 Some of the things I checked were:
 
 - Whether valid rows were processed correctly.
 - Whether invalid rows were skipped.
-- Whether the summary CSV was generated.
+- Whether the summary CSV file was created.
 - Whether the output was saved in the correct folder.
 - Whether the Docker container ran successfully.
 
@@ -332,23 +331,23 @@ I saved the command outputs and test results in the `docs` folder.
 
 ## 7. Overall Workflow
 
-This is roughly how I worked through the assignment:
+This is the order I followed during the assignment:
 
-1. Set up the project and my working environment.
+1. Set up the project and working environment.
 2. Practiced Linux commands inside an Ubuntu container.
 3. Worked with Git branches, commits and remote repositories.
-4. Practiced merging branches and resolving conflicts.
+4. Practiced merging branches and fixing conflicts.
 5. Wrote the Python script to process log data.
 6. Tested the script with different input files.
-7. Created a Dockerfile and built the image.
-8. Ran the container and checked the generated output.
+7. Created the Dockerfile and built the image.
+8. Ran the container and checked the output.
 9. Updated the documentation and pushed the final changes to GitHub.
 
-I didn't implement an automated CI/CD pipeline. All the testing and Docker commands were run manually as part of the assignment.
+I did not create an automated CI/CD pipeline. All tests and Docker commands were run manually.
 
 ## 8. Files and Evidence
 
-I kept some of the command outputs and test results in the `docs` folder:
+I saved some of the command outputs and test results in the `docs` folder:
 
 - `linux-session-output.txt`
 - `permissions-evidence.txt`
@@ -357,4 +356,4 @@ I kept some of the command outputs and test results in the `docs` folder:
 - `git-evidence.txt`
 - `fork-upstream-evidence.txt`
 
-These files contain the outputs from the exercises and can be used to check what I did during the project.
+These files contain the results of the exercises and show some of the work I did during the assignment.
