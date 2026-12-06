@@ -1,0 +1,8 @@
+$ ls -l src/process_logs.py data/events.csv   (before)
+-rw-r--r--  1 efetr1  staff  1045 Dec  6 15:10 data/events.csv
+-rw-r--r--  1 efetr1  staff  4554 Dec  6 15:10 src/process_logs.py
+drwxr-xr-x  3 efetr1  staff  96 Dec  6 15:10 src
+
+$ ls -l data/events.csv ; ls -ld src      (after chmod 640 / 750)
+-rw-r-----  1 efetr1  staff  1045 Dec  6 15:10 data/events.csv
+drwxr-x---  3 efetr1  staff  96 Dec  6 15:10 src
