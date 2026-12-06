@@ -65,3 +65,76 @@ a263e70 Revert "test: scratch commit 3 (redo 2)"
 e7bf2b0 test: scratch commit 3 (redo 2)
 5f9c623 test: scratch commit 2
 6ebe436 test: scratch commit 1
+
+## Additional evidence: diff, stash across branches, show
+$ git diff
+diff --git a/README.md b/README.md
+index 4f3997c..4aa7c4b 100644
+--- a/README.md
++++ b/README.md
+@@ -2,3 +2,5 @@
+ 
+ Status: log processor implemented
+ project guide documented
++
++Draft note for stash demo
+diff --git a/output/daily_summary.csv b/output/daily_summary.csv
+deleted file mode 100644
+index fe69a14..0000000
+--- a/output/daily_summary.csv
++++ /dev/null
+@@ -1,5 +0,0 @@
+-service,total_events,error_events,avg_duration_ms
+-api,6,1,470.83
+-auth,5,1,424.0
+-payment,4,1,1155.0
+-worker,5,2,746.0
+
+$ git diff --staged
+diff --git a/README.md b/README.md
+index 4f3997c..4aa7c4b 100644
+--- a/README.md
++++ b/README.md
+@@ -2,3 +2,5 @@
+ 
+ Status: log processor implemented
+ project guide documented
++
++Draft note for stash demo
+Saved working directory and index state On main: temporary README changes
+
+$ git stash list
+stash@{0}: On main: temporary README changes
+
+$ git stash show -p
+diff --git a/README.md b/README.md
+index 4f3997c..4aa7c4b 100644
+--- a/README.md
++++ b/README.md
+@@ -2,3 +2,5 @@
+ 
+ Status: log processor implemented
+ project guide documented
++
++Draft note for stash demo
+diff --git a/output/daily_summary.csv b/output/daily_summary.csv
+deleted file mode 100644
+index fe69a14..0000000
+--- a/output/daily_summary.csv
++++ /dev/null
+@@ -1,5 +0,0 @@
+-service,total_events,error_events,avg_duration_ms
+-api,6,1,470.83
+-auth,5,1,424.0
+-payment,4,1,1155.0
+-worker,5,2,746.0
+
+$ git show --stat HEAD
+commit 81eaa795bf09d11a29be6184019bad139eeeadcd97bda081e44007007016a71c
+Author: ErfanO2 <efetehrani1886@gmail.com>
+Date:   Sun Dec 6 13:04:46 2026 +0330
+
+    docs: add git workflow evidence
+
+ docs/git-evidence.txt | 67 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
