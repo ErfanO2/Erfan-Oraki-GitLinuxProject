@@ -1,0 +1,10 @@
+$ git remote -v
+origin	git@github.com:ErfanO2/Spoon-Knife.git (fetch)
+origin	git@github.com:ErfanO2/Spoon-Knife.git (push)
+upstream	git@github.com:octocat/Spoon-Knife.git (fetch)
+upstream	git@github.com:octocat/Spoon-Knife.git (push)
+
+$ git fetch upstream
+
+$ git branch -vv
+* main d0dd1f6 [origin/main] Pointing to the guide for forking
