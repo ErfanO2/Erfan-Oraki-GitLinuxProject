@@ -1,0 +1,5 @@
+service,total_events,error_events,avg_duration_ms
+auth-service,5,1,426.0
+inventory-service,5,0,90.0
+notification-service,4,1,420.0
+payment-service,6,2,1305.0
