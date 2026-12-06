@@ -14,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = PROJECT_ROOT / "data" / "events.csv"
 DEFAULT_OUTPUT = PROJECT_ROOT / "output" / "daily_summary.csv"
 
-REQUIRED_COLUMNS = ["timestamp", "service", "level", "status_code", "duration_ms"]
+REQUIRED_COLUMNS = ["event_time", "service", "level", "duration_ms", "status_code"]
 SUMMARY_COLUMNS = ["service", "total_events", "error_events", "avg_duration_ms"]
 
 
@@ -114,9 +114,15 @@ def main():
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
-    if stats["valid"] == 0:
-        print("Warning: no valid events found; writing a header-only summary.",
+    if stats["valid"] + stats["skipped"] == 0:
+        print(f"Error: input file is empty or has no data rows: {DEFAULT_INPUT}",
               file=sys.stderr)
+        return 1
+    if stats["valid"] == 0:
+        print("Error: no valid events found (all rows are incomplete or invalid).",
+              file=sys.stderr)
+        return 1
+
     write_summary(summary, DEFAULT_OUTPUT)
     print(f"Processed {stats['valid']} valid row(s), skipped {stats['skipped']} invalid row(s).")
     print(f"Summary written to {DEFAULT_OUTPUT}")
