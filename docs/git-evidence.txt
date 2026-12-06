@@ -1,0 +1,67 @@
+stash@{0}: On feature/log-processor: wip: usage note
+diff --git a/src/process_logs.py b/src/process_logs.py
+index 6269fa9..2c0aae2 100644
+--- a/src/process_logs.py
++++ b/src/process_logs.py
+@@ -124,4 +124,4 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
+\ No newline at end of file
++    sys.exit(main())# Usage: python3 src/process_logs.py
+* 27295ab docs(readme): mark documentation in progress
+* a72c236 docs: add project guide
+| * 53cf51d docs(pipeline): add usage note
+| * b7277ec docs(readme): update project status
+| * bae6fd7 feat(output): generate daily service summary
+| * 672a9c9 feat(pipeline): add CSV log processing script
+|/  
+* 683e7c6 feat(data): add sample events dataset with invalid rows
+* 2a11088 docs: record Ubuntu Linux administration session
+* 39f3a58 docs: add README skeleton
+* 583c08f chore: add .gitignore
+* 53cf51d docs(pipeline): add usage note
+* b7277ec docs(readme): update project status
+* bae6fd7 feat(output): generate daily service summary
+* 672a9c9 feat(pipeline): add CSV log processing script
+* 683e7c6 feat(data): add sample events dataset with invalid rows
+* 2a11088 docs: record Ubuntu Linux administration session
+* 39f3a58 docs: add README skeleton
+* 583c08f chore: add .gitignore
+On branch main
+Your branch is up to date with 'origin/main'.
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	new file:   docs/project-guide.md
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+*   cca3b6b merge: integrate docs/project-guide into main
+|\  
+| * 27295ab docs(readme): mark documentation in progress
+| * a72c236 docs: add project guide
+* | 53cf51d docs(pipeline): add usage note
+* | b7277ec docs(readme): update project status
+* | bae6fd7 feat(output): generate daily service summary
+* | 672a9c9 feat(pipeline): add CSV log processing script
+|/  
+* 683e7c6 feat(data): add sample events dataset with invalid rows
+* 2a11088 docs: record Ubuntu Linux administration session
+* 39f3a58 docs: add README skeleton
+* 583c08f chore: add .gitignore
+5f9c623 HEAD@{0}: reset: moving to HEAD~1
+e7bf2b0 HEAD@{1}: commit: test: scratch commit 3 (redo 2)
+5f9c623 HEAD@{2}: reset: moving to HEAD~1
+827a3bb HEAD@{3}: commit: test: scratch commit 3 (redo)
+5f9c623 HEAD@{4}: reset: moving to HEAD~1
+a263e70 Revert "test: scratch commit 3 (redo 2)"
+e7bf2b0 test: scratch commit 3 (redo 2)
+5f9c623 test: scratch commit 2
+6ebe436 test: scratch commit 1
