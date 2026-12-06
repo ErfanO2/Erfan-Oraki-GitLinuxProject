@@ -1,3 +1,3 @@
 # git-linux-data-pipeline
 
-Status: draft
+Status: documentation in progress
