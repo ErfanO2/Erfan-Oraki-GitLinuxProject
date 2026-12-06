@@ -1,0 +1,10 @@
+$ docker images log-processor
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+$ docker ps -a --filter name=pipeline-run
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker logs pipeline-run
+
+$ docker inspect pipeline-run (mounts, cmd)
+
